@@ -7,7 +7,7 @@ from cmu_graphics import *
 # some Physical constants
 g = 9.8
 m_1 = 1
-m_2 = 1
+m_2 = 1000
 l_1 = 1
 l_2 = 1
 
