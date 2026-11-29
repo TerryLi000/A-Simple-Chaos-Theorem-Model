@@ -64,6 +64,11 @@ def calculateAccel(theta_1,theta_2,w_1,w_2):
 
 # Create the scene using cmu graphic
 def onAppStart(app):
+    app.setMaxShapeCount(100000) #set a very high limit for the shape so it can keeps running
+    #since we need to draw the path, so we need more shapes for this
+
+
+
     # Store the initial angles and angular velocities stuff to the class app
     app.theta_1 = theta_1
     app.theta_2 = theta_2
@@ -71,11 +76,13 @@ def onAppStart(app):
     app.w_2 = w_2
 
     app.t = 0
-    app.stepsPerSecond = 1000 #set the number of times onStep() is called per second
+    app.stepsPerSecond = 50 #set the number of times onStep() is called per second
 
     # The position of the fixed pivot
     app.cx = 400
     app.cy = 300
+
+    app.trajectory = [] #store the trajectory that it passed, and draw this trajectory
 
 def redrawAll(app):
     # Calculate the position of the first ball
@@ -98,19 +105,35 @@ def redrawAll(app):
     drawLabel('Double Pendulum', 400, 30, size=24) #title
     drawLabel(f'Time: {int(app.t)} s', 400, 60) #show the time 
 
+    #draw the path of the second ball.
+    for i in range(len(app.trajectory)-1):
+        x1, y1 = app.trajectory[i]
+        x2, y2 = app.trajectory[i+1]
+        drawLine(x1, y1, x2, y2, fill='Blue', lineWidth=1)
+
 def onStep(app):
-    a_1, a_2 = calculateAccel(app.theta_1, app.theta_2, app.w_1, app.w_2) #get the accel every step
+    for i in range(20):
+        a_1, a_2 = calculateAccel(app.theta_1, app.theta_2, app.w_1, app.w_2) #get the accel every step
 
-    #update the angular velocities
-    app.w_1 += a_1*dt
-    app.w_2 += a_2*dt
+        #update the angular velocities
+        app.w_1 += a_1*dt
+        app.w_2 += a_2*dt
 
-    #update the angles
-    app.theta_1 += app.w_1*dt
-    app.theta_2 += app.w_2*dt
+        #update the angles
+        app.theta_1 += app.w_1*dt
+        app.theta_2 += app.w_2*dt
 
-    #update the time
-    app.t += dt
+        #update the time
+        app.t += dt
+
+        # calculate and record the position of the second ball
+        x_1 = app.cx + l_1*math.sin(app.theta_1)*100
+        y_1 = app.cy + l_1*math.cos(app.theta_1)*100
+        x_2 = x_1 + l_2*math.sin(app.theta_2)*100
+        y_2 = y_1 + l_2*math.cos(app.theta_2)*100
+        app.trajectory.append((x_2, y_2))
+
+
 
 runApp(width=800, height=600) 
 
