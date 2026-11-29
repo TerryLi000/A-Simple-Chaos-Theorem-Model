@@ -126,7 +126,7 @@ def calculateLyapunov(massRatio):
 
 
 
-test = [0.01, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 1000,3000,6000,9000,10000]
+test = [0.01, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 1000,3000,6000,9000,10000,12000,14000,15000,20000,30000]
 results = []
 for ratio in test:
     result = calculateLyapunov(ratio) #calculate the Lyapunov for each ratio
